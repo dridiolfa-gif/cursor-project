@@ -1,0 +1,90 @@
+<!doctype html>
+<html>
+  <head>
+    <style>
+      .pricing {
+        width: 300px;
+        margin: auto;
+        background-color: #fff;
+        box-shadow: 0 0 10px #ccc;
+        padding: 10px;
+        text-align: left;
+      }
+
+      .title {
+        font-size: 22px;
+        font-weight: bold;
+      }
+
+      .price {
+        font-size: 18px;
+        color: green;
+      }
+
+      .features {
+        list-style: none;
+        padding-left: 0;
+      }
+
+      .features li {
+        padding: 4px;
+        border-bottom: 1px solid #eee;
+      }
+
+      .btn {
+        background: blue;
+        color: white;
+        padding: 10px 20px;
+        border: none;
+        margin-top: 10px;
+      }
+
+      .btn:hover {
+        background: darkblue;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="app"></div>
+
+    <script>
+      function Card(title, price, features) {
+        const card = document.createElement("div");
+        card.className = "pricing";
+
+        const titleEl = document.createElement("h2");
+        titleEl.className = "title";
+        titleEl.textContent = title;
+
+        const priceEl = document.createElement("p");
+        priceEl.className = "price";
+        priceEl.textContent = price;
+
+        const featuresEl = document.createElement("ul");
+        featuresEl.className = "features";
+        features.forEach((feature) => {
+          const item = document.createElement("li");
+          item.textContent = feature;
+          featuresEl.appendChild(item);
+        });
+
+        const buttonEl = document.createElement("button");
+        buttonEl.className = "btn";
+        buttonEl.type = "button";
+        buttonEl.textContent = "Start Trial";
+
+        card.append(titleEl, priceEl, featuresEl, buttonEl);
+        return card;
+      }
+
+      const app = document.getElementById("app");
+      app.appendChild(
+        Card("Basic Plan", "$9.99 /month", [
+          "1 GB Storage",
+          "Basic Support",
+          "All Core Features",
+        ]),
+      );
+    </script>
+  </body>
+</html>
